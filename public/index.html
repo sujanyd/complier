@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompilerX - Multi-Language IDE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="blast-emoji" class="blast-emoji"></div>
+    <div id="confetti-container" class="confetti-container"></div>
+    
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i data-lucide="terminal" class="logo-icon"></i>
+                <span>CompilerX</span>
+            </div>
+            <div class="pill-selector" id="language-pills">
+                <button class="pill active" data-lang="python">Python</button>
+                <button class="pill" data-lang="javascript">JS</button>
+                <button class="pill" data-lang="cpp">C++</button>
+                <button class="pill" data-lang="java">Java</button>
+                <button class="pill" data-lang="go">Go</button>
+            </div>
+        </div>
+        
+        <div class="nav-right">
+            <button id="theme-toggle" class="icon-btn" title="Toggle Theme">
+                <i data-lucide="sun" class="icon-sun"></i>
+                <i data-lucide="moon" class="icon-moon"></i>
+            </button>
+            <div class="divider"></div>
+            <button id="review-btn" class="ai-btn">
+                <span id="review-spinner"></span>
+                <i data-lucide="sparkles"></i>
+                <span>AI Review</span>
+            </button>
+            <button id="run-btn" class="run-btn">
+                <i data-lucide="play"></i>
+                <span>Run</span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mascot-bar">
+        <div id="mascot-emoji" class="mascot-emoji">🤔</div>
+        <div class="mascot-text">
+            <span id="mascot-label" class="mascot-label">status</span>
+            <span id="mascot-message" class="mascot-message">Ready to compile</span>
+        </div>
+    </div>
+
+    <main class="grid-container">
+        <!-- Editor Panel -->
+        <section class="panel editor-panel">
+            <div class="panel-header">
+                <div class="file-info">
+                    <i data-lucide="file-code" class="panel-icon"></i>
+                    <span id="filename" class="filename">main.py</span>
+                </div>
+                <div class="panel-actions">
+                    <button id="clear-btn" class="icon-btn-text" title="Clear Editor">
+                        <i data-lucide="trash-2"></i>
+                        <span>Clear</span>
+                    </button>
+                </div>
+            </div>
+            <div class="editor-body">
+                <div id="line-numbers" class="line-numbers">1</div>
+                <textarea id="code" spellcheck="false" wrap="off" placeholder="Write your code here..."></textarea>
+            </div>
+        </section>
+
+        <!-- Output Panel -->
+        <section class="panel output-panel">
+            <div class="panel-header">
+                <div class="panel-info">
+                    <i data-lucide="terminal" class="panel-icon"></i>
+                    <span>Output</span>
+                </div>
+                <button id="copy-btn" class="icon-btn-text">
+                    <i data-lucide="copy"></i>
+                    <span>Copy</span>
+                </button>
+            </div>
+            <div id="output" class="output-console"></div>
+        </section>
+    </main>
+
+    <footer class="status-bar">
+        <div class="status-left">
+            <div class="status-item">
+                <i data-lucide="code-2"></i>
+                <span id="status-lang">PYTHON</span>
+            </div>
+            <div class="status-item">
+                <i data-lucide="align-left"></i>
+                <span id="status-lines">Lines: 1</span>
+            </div>
+            <div class="status-item">
+                <i data-lucide="type"></i>
+                <span id="status-chars">Chars: 0</span>
+            </div>
+        </div>
+        <div class="status-right">
+            <div id="history-strip" class="history-strip"></div>
+            <div class="shortcut-hint">
+                <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to Run
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
